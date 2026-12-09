@@ -1,1 +1,12 @@
-{"wishes":[],"limit":35}
+{
+  "wishes": [
+    {
+      "id": "ACYDBNgKJZv2gV1swIbuiSRPZeuNs7uDcpciVqOcKMfWZO9Cfn0U5RN9hyZUFEh-Zl8PS0A",
+      "name": "Дәне Мұрат Сейтжанұлы",
+      "role": "teacher",
+      "message": "Тәуелсіздігіміз тұрлаулы, егемендігіміз еңселі болсын",
+      "created_at": "2026-12-09T13:41:45.295Z"
+    }
+  ],
+  "limit": 35
+}
