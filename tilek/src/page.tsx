@@ -6,6 +6,8 @@ type Wish = {id: string; name: string; role: Role; message: string; created_at: 
 const roles: Record<Role, string> = {teacher:'Мұғалім',student:'Оқушы',parent:'Ата-ана',alumni:'Түлек'};
 const icons: Record<Role,string> = {teacher:'✦',student:'✧',parent:'♡',alumni:'◇'};
 
+declare global { interface Window { __tilekFetchWishes: () => Promise<Response>; } }
+
 const months = ['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
 function formatDate(value: string) {
   const parts = new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'numeric',year:'numeric',timeZone:'Asia/Qyzylorda'}).formatToParts(new Date(value));
@@ -29,7 +31,7 @@ export default function Home() {
   const submissionId = useRef('');
   const load = useCallback(async () => {
     try {
-      const r=await fetch('./wishes.json?v=all-20261211',{cache:'no-store'}); const d=await r.json() as {wishes: Wish[]; error?: string};
+      const r=await window.__tilekFetchWishes(); const d=await r.json() as {wishes: Wish[]; error?: string};
       if (!r.ok) throw new Error(d.error);
       setWishes(d.wishes);setLoaded(true);setLoadError('');
     } catch {setLoadError('Тілектерді жүктеу мүмкін болмады. Қайта жүктеп көріңіз.');}
