@@ -29,13 +29,12 @@ export default function Home() {
   const submissionId = useRef('');
   const load = useCallback(async () => {
     try {
-      const r=await fetch('./wishes.json',{cache:'no-store'}); const d=await r.json() as {wishes: Wish[]; error?: string};
+      const r=await fetch('./wishes.json?v=all-20261211',{cache:'no-store'}); const d=await r.json() as {wishes: Wish[]; error?: string};
       if (!r.ok) throw new Error(d.error);
       setWishes(d.wishes);setLoaded(true);setLoadError('');
     } catch {setLoadError('Тілектерді жүктеу мүмкін болмады. Қайта жүктеп көріңіз.');}
   },[]);
   useEffect(()=>{load();const t=setInterval(load,30000);return ()=>clearInterval(t);},[load]);
-  const full = loaded && wishes.length >= 35;
   async function copyLink() {
     try {await navigator.clipboard.writeText(window.location.href.split('#')[0]);setCopied(true);setTimeout(()=>setCopied(false),2500);}
     catch {setFeedback('Сілтемені браузердің мекенжай жолағынан көшіре аласыз.');setSuccess(false);}
@@ -46,9 +45,9 @@ export default function Home() {
     <main>
       <section className="hero photo-hero">
         <div className="photo-banner"><img src="./banner.jpg" width="1215" height="817" alt="Қазақстан тәуелсіздігіне 35 жыл: қарлы саябақтағы алтын түсті тілек жәшігі" fetchPriority="high"/></div>
-        <div className="hero-copy"><div className="eyebrow"><span/>16 ЖЕЛТОҚСАН · ТӘУЕЛСІЗДІК КҮНІ</div><h1>ТӘУЕЛСІЗДІККЕ – 35 ТІЛЕК</h1><p className="hero-lead">35 жыл – 35 жүрекжарды тілек</p><p className="hero-text">Тәуелсіздік – ұлттың ұлы мұраты, елдігіміздің мәңгілік тұғыры. Ортақ мерейтойға өз жүрекжарды тілегіңізді арнаңыз!</p><p className="hero-text school-invite">Мектебіміздің мұғалімдерін, оқушыларын, ата-аналары мен түлектерін құттықтау тілектерін қалдыруға шақырамыз.</p><a className="primary hero-button" href="#wish-form">Өз тілегімді қалдыру <span>✦</span></a></div>
+        <div className="hero-copy"><div className="eyebrow"><span/>16 ЖЕЛТОҚСАН · ТӘУЕЛСІЗДІК КҮНІ</div><h1>ТӘУЕЛСІЗДІККЕ – 35 ТІЛЕК</h1><p className="hero-lead">35 жылға — жүрекжарды тілектер</p><p className="hero-text">Тәуелсіздік – ұлттың ұлы мұраты, елдігіміздің мәңгілік тұғыры. Ортақ мерейтойға өз жүрекжарды тілегіңізді арнаңыз!</p><p className="hero-text school-invite">Мектебіміздің мұғалімдерін, оқушыларын, ата-аналары мен түлектерін құттықтау тілектерін қалдыруға шақырамыз.</p><a className="primary hero-button" href="#wish-form">Өз тілегімді қалдыру <span>✦</span></a></div>
       </section>
-      <section className="campaign-strip" aria-label="Тілектер есебі"><div className="strip-intro"><span className="little-sun">✺</span><div><strong>Тәуелсіздік — ортақ қазынамыз</strong><p>Мектебіміздің үлкен отбасынан туған елге ақ тілек.</p></div></div><div className="count-box"><div><strong>{loaded?wishes.length:'—'}<small> / 35</small></strong><span>жарияланған тілек</span></div><div><strong>{loaded?Math.max(0,35-wishes.length):'—'}</strong><span>жарияланатын орын</span></div></div><div className="progress" aria-hidden="true"><span style={{width:`${wishes.length/35*100}%`}}/></div></section>
+      <section className="campaign-strip" aria-label="Тілектер есебі"><div className="strip-intro"><span className="little-sun">✺</span><div><strong>Тәуелсіздік — ортақ қазынамыз</strong><p>Мектебіміздің үлкен отбасынан туған елге ақ тілек.</p></div></div><div className="count-box"><div><strong>{loaded?wishes.length:'—'}</strong><span>жарияланған тілек</span></div><div><strong>4</strong><span>қатысушы санаты</span></div></div></section>
       <div className="content-grid">
         <section className="form-panel" id="wish-form"><div className="section-kicker">ЕЛГЕ ДЕГЕН ІЗГІ НИЕТ</div><h2>Жүректен шыққан<br/>сөзіңізді арнаңыз</h2><p className="section-text">Мұғалімдер, оқушылар, ата-аналар мен түлектерді мерекелік тілек қалдыруға шақырамыз.</p>
           <div className="form-intro"><div className="role-options">{(Object.keys(roles) as Role[]).map(r=><div key={r} className="role"><span aria-hidden="true">{icons[r]}</span>{roles[r]}</div>)}</div><div className="form-note"><span aria-hidden="true">✦</span><h3>Ақ тілегіңізді жолдаңыз</h3><p>Атыңызды, қатысушы санатыңызды және туған елге деген тілегіңізді жазыңыз.</p></div><a className="primary submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd_yihVM3MQn-Ph3MR6aWvGgHu0MFPTXMsnIqewa0lm0TQBkA/viewform" target="_blank" rel="noopener noreferrer">Тілек қалдыру<span aria-hidden="true">✦</span></a></div>
